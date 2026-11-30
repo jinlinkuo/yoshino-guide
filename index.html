@@ -142,6 +142,7 @@ section{padding:74px 0 20px}
 .post small{display:block;font-family:var(--sans);font-weight:400;font-size:12.5px;color:var(--ink2);margin-top:4px}
 .post:hover{transform:translateY(-2px)}
 .emb{font:inherit;font-size:13px;font-weight:700;cursor:pointer;border:2px solid var(--navy);border-radius:99px;background:var(--sun);color:var(--navy);padding:1px 14px;margin:-2px 0 14px}
+.fbpanel{max-width:504px;margin:8px auto 0}
 .fb{display:block;width:100%;height:660px;border:2px solid var(--navy);border-radius:14px;background:#fff;margin-bottom:14px}
 
 footer{margin-top:70px;background:var(--deep);color:#fff;padding:36px 0;font-size:14px;border-top:8px solid var(--thatch)}
@@ -399,14 +400,15 @@ document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{
   const f=c.dataset.f; grid.querySelectorAll(".st").forEach(a=>{a.hidden=!(f==="all"||a.dataset.t.includes(f));a.classList.add("in")});
 });
 
+const fbPanel=el("div","fbpanel"); document.querySelector(".notes").after(fbPanel);
 document.querySelectorAll(".post[data-embed]").forEach(a=>{
   const b=el("button","emb","展開貼文與照片 ▾"); b.type="button"; let f=null;
   b.onclick=()=>{
     if(f){f.remove();f=null;b.textContent="展開貼文與照片 ▾";return}
-    const w=Math.max(350,Math.min(500,Math.round(a.offsetWidth)));
+    const w=Math.max(350,Math.min(500,Math.round(fbPanel.offsetWidth)));
     f=el("iframe","fb"); f.title="Facebook 貼文"; f.setAttribute("allowfullscreen","");
     f.src="https://www.facebook.com/plugins/post.php?href="+encodeURIComponent(a.dataset.embed)+"&show_text=true&width="+w;
-    b.after(f); b.textContent="收合貼文 ▴";
+    fbPanel.appendChild(f); b.textContent="收合貼文 ▴"; f.scrollIntoView({behavior:"smooth",block:"nearest"});
   };
   a.after(b);
 });
